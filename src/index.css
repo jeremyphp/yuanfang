@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0db9f2;
+  --color-background-light: #f5f8f8;
+  --color-background-dark: #101e22;
+}
+
+body {
+  font-family: "Noto Sans SC", "Space Grotesk", sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
