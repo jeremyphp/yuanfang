@@ -1,22 +1,18 @@
 import React from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import {
   ArrowLeft,
   Heart,
   Receipt,
-  Home,
-  Wrench,
-  MessageSquare,
-  UserPlus,
-  User,
 } from "lucide-react";
+import { BottomNav } from "../components/BottomNav";
 
-export default function SponsorshipSuccess({
-  amount,
-  onNavigate,
-}: {
-  amount: number;
-  onNavigate: (screen: string, params?: any) => void;
-}) {
+export default function SponsorshipSuccess() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // 从路由状态或默认值获取 amount
+  const amount = location.state?.amount || 50;
   // Format date like 2023-10-27 14:30
   const now = new Date();
   const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
@@ -28,7 +24,7 @@ export default function SponsorshipSuccess({
     <div className="flex flex-col min-h-screen bg-[#f5f8f8]">
       {/* Header */}
       <div className="flex items-center p-4 sticky top-0 bg-white/80 backdrop-blur-md z-10 border-b border-slate-100">
-        <button className="p-2" onClick={() => onNavigate("serviceManagement")}>
+        <button className="p-2" onClick={() => navigate("/management")}>
           <ArrowLeft className="w-6 h-6 text-slate-800" />
         </button>
         <h1 className="flex-1 text-center text-lg font-bold pr-10">赞助成功</h1>
@@ -75,41 +71,14 @@ export default function SponsorshipSuccess({
         </div>
 
         <button
-          onClick={() => onNavigate("serviceManagement")}
+          onClick={() => navigate("/management")}
           className="w-full py-3.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl transition-colors"
         >
           返回首页
         </button>
       </div>
 
-      {/* Bottom Nav */}
-      <div className="fixed bottom-0 w-full max-w-md bg-white/90 backdrop-blur-md border-t border-slate-100 flex justify-around items-end pb-6 pt-2 px-2 z-20">
-        <button className="flex flex-col items-center p-2 text-slate-400">
-          <Home className="w-6 h-6 mb-1" />
-          <span className="text-[10px]">首页</span>
-        </button>
-        <button className="flex flex-col items-center p-2 text-slate-400">
-          <Wrench className="w-6 h-6 mb-1" />
-          <span className="text-[10px]">服务</span>
-        </button>
-
-        {/* Center Button */}
-        <button className="flex flex-col items-center relative -top-5">
-          <div className="w-14 h-14 bg-[#0db9f2] rounded-full shadow-lg flex items-center justify-center text-white border-4 border-white">
-            <MessageSquare className="w-7 h-7 fill-current" />
-          </div>
-          <span className="text-[10px] font-bold text-[#0db9f2] mt-1">元方</span>
-        </button>
-
-        <button className="flex flex-col items-center p-2 text-slate-400">
-          <UserPlus className="w-6 h-6 mb-1" />
-          <span className="text-[10px]">邀请</span>
-        </button>
-        <button className="flex flex-col items-center p-2 text-slate-400">
-          <User className="w-6 h-6 mb-1" />
-          <span className="text-[10px]">我的</span>
-        </button>
-      </div>
+      <BottomNav />
     </div>
   );
 }

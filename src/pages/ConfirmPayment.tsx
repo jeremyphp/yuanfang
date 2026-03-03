@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
   Heart,
@@ -8,20 +9,17 @@ import {
   MessageSquare,
 } from "lucide-react";
 
-export default function ConfirmPayment({
-  amount,
-  onNavigate,
-}: {
-  amount: number;
-  onNavigate: (screen: string, params?: any) => void;
-}) {
+export default function ConfirmPayment() {
+  const navigate = useNavigate();
+  const { amount } = useParams<{ amount: string }>();
+  const amountNumber = amount ? parseInt(amount, 10) : 50;
   const [paymentMethod, setPaymentMethod] = useState("wechat");
 
   return (
     <div className="flex flex-col min-h-screen bg-[#f5f8f8]">
       {/* Header */}
       <div className="flex items-center p-4 sticky top-0 bg-[#f5f8f8] z-10">
-        <button className="p-2" onClick={() => onNavigate("serviceManagement")}>
+        <button className="p-2" onClick={() => navigate("/management")}>
           <ArrowLeft className="w-6 h-6 text-slate-800" />
         </button>
         <h1 className="flex-1 text-center text-lg font-bold pr-10">确认支付</h1>
@@ -38,7 +36,7 @@ export default function ConfirmPayment({
             <div className="text-slate-500 text-sm flex items-baseline gap-1">
               金额:{" "}
               <span className="text-[#0db9f2] text-2xl font-bold">
-                ¥{amount.toFixed(2)}
+                ¥{amountNumber.toFixed(2)}
               </span>
             </div>
           </div>
@@ -124,11 +122,11 @@ export default function ConfirmPayment({
         <div>
           <div className="text-xs text-slate-500">实付款</div>
           <div className="text-[#0db9f2] text-2xl font-bold">
-            ¥{amount.toFixed(2)}
+            ¥{amountNumber.toFixed(2)}
           </div>
         </div>
         <button
-          onClick={() => onNavigate("sponsorshipSuccess")}
+          onClick={() => navigate("/payment/success", { state: { amount: amountNumber } })}
           className="bg-[#0db9f2] text-white px-8 py-3 rounded-full font-bold flex items-center gap-1 hover:bg-[#0ca8dc] transition-colors"
         >
           立即支付 <Zap className="w-4 h-4 fill-current" />

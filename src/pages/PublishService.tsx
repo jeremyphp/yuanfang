@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   ChevronDown,
@@ -12,11 +13,8 @@ import {
   User,
 } from "lucide-react";
 
-export default function PublishService({
-  onNavigate,
-}: {
-  onNavigate: (screen: string, params?: any) => void;
-}) {
+export default function PublishService() {
+  const navigate = useNavigate();
   const [deliveryMethod, setDeliveryMethod] = useState("tutorial");
   const [coverage, setCoverage] = useState(20);
 
@@ -24,7 +22,7 @@ export default function PublishService({
     <div className="flex flex-col min-h-screen bg-[#f8f6f6]">
       {/* Header */}
       <div className="flex items-center p-4 sticky top-0 bg-[#f8f6f6]/80 backdrop-blur-md z-10 border-b border-slate-200">
-        <button className="p-2" onClick={() => onNavigate("serviceManagement")}>
+        <button className="p-2" onClick={() => navigate("/management")}>
           <ArrowLeft className="w-6 h-6 text-slate-800" />
         </button>
         <h1 className="flex-1 text-center text-lg font-bold pr-10">
