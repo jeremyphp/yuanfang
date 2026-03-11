@@ -35,7 +35,7 @@ export function Home() {
         <div className="p-4" id="install">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-bold">安装服务</h3>
-            <span className="text-xs text-primary font-medium cursor-pointer">查看全部</span>
+            <Link to="/management" className="text-xs text-primary font-medium cursor-pointer">查看全部</Link>
           </div>
           <div className="grid grid-cols-2 gap-4">
             {/* OpenClaw Card */}
@@ -43,8 +43,7 @@ export function Home() {
               <div
                 className="w-full aspect-square bg-slate-100 dark:bg-slate-800 bg-cover bg-center"
                 style={{
-                  backgroundImage:
-                    'url("https://lh3.googleusercontent.com/aida-public/AB6AXuBa5cSQPGE3qi88xB8A03R2ge3TPl6RhPpRER_sOeceyZ_TVL3f7i-yI6rrY3cpNs5eA0j8hjzgqTrGYIqCdVdUnzKJikOarZmFchOKaQsdgHo0ta4_DMCvlwpSl7NHnoq8I8tQLGaqcZlQaXMdwFMZKYeP-bZToA2GTbnCr1wdt6_5bnYoEok9WekYYo-zIAqYEE1I6feCf49YWvkD_tr2r0V1tfqqolaLmjI1NkTWN6LIb0wpvF57DSHoQnsEAhtaPNRNOFDvtTNP")',
+                  backgroundImage: 'url("/images/openclaw.svg")',
                 }}
               ></div>
               <div className="p-3 relative">
@@ -60,8 +59,7 @@ export function Home() {
               <div
                 className="w-full aspect-square bg-slate-100 dark:bg-slate-800 bg-cover bg-center"
                 style={{
-                  backgroundImage:
-                    'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCmjnB3nKtvJyyK5MEvc7kf04t_jjXK8jij8wblydcZS_sWepVtJnPP5hL0vEI3vTiicTlf3PDgJRZVrJXF-C83yI2kC7DTSqV_dfOqDoHTRS7_MhxCAZSIWb3qPA0_c-ROdNbrFQTgAw3VqPJ3DSaRYhdQZNw1g2z9hIzPqvPvyFrKp5UYQ3VUQaypqMaTypyhdEDcvG_tqSwFEj0I1Tjpb4pTwkjfGZ_iBHA9qZbRya_Na1Q90UawGpHMkrX-VMsPqZsOP89cSdFD")',
+                  backgroundImage: 'url("/images/bigmodel.svg")',
                 }}
               ></div>
               <div className="p-3">
@@ -77,8 +75,7 @@ export function Home() {
               <div
                 className="w-full aspect-square bg-slate-100 dark:bg-slate-800 bg-cover bg-center"
                 style={{
-                  backgroundImage:
-                    'url("https://lh3.googleusercontent.com/aida-public/AB6AXuC7Z2397ODwUxennRPWHK5D1Xm0MbkS_Yd8VNJErd39VOdUY4fbYUXgV6CJ3LkVwxuXVNX8xjzw8lHjWFp9AxfGNoC-O1_qIn1KE_D9FvvlBbsyqx4-s17yF4JXj783z7QZl4VdkI8uzh_XekS__yHDhVFeBPqtNo6hBA1GloL6J52N--sfFWyPDA1p0KuZaTEdnr1yKF92BpoGY-AS76u9vOyk-dT7nqN6BaJscCX8e_c1OJNCrCnJXkyOf14asR2eXHvN7gR0yKCJ")',
+                  backgroundImage: 'url("/images/skill.svg")',
                 }}
               ></div>
               <div className="p-3">
@@ -94,8 +91,7 @@ export function Home() {
               <div
                 className="w-full aspect-square bg-slate-100 dark:bg-slate-800 bg-cover bg-center"
                 style={{
-                  backgroundImage:
-                    'url("https://lh3.googleusercontent.com/aida-public/AB6AXuBIoDsPBksxShpJpT0cvh9DbEcEfOE8C8H6P2qoMHDzoOgG6eUmWNDXi0aFmLcf3tDnI3JaLOWv9cyCmCXl3cyq50OUTV1Y5_-F53nko4r4NbUr-7Gj-JgpOrggFdBLQALs_AnKApkzTA1K6ICZM-H6ea5wdblUgnVtVmelV0gtjusH0QvJklnvDbJV-TwU0onVakrQ883EBppu-xhQ84VfuR04Fyi2soqXyDnWCcfafbibAVQtXgzGyku1mZlMit_DMjb3252r_hcl")',
+                  backgroundImage: 'url("/images/office.svg")',
                 }}
               ></div>
               <div className="p-3">
@@ -111,8 +107,7 @@ export function Home() {
               <div
                 className="w-full aspect-square bg-slate-100 dark:bg-slate-800 bg-cover bg-center"
                 style={{
-                  backgroundImage:
-                    'url("https://lh3.googleusercontent.com/aida-public/AB6AXuC_O-1POekBmrkOqGkYF4cElx-WW17A-nSy4dTbmEql_B9x3Qvb8bw07cflFXMuK0Z-MQZsVbX7_1IsLoC1WGhHkpOg0xwT814YoSyAzXGcP7yMzgsFRM_u8Pnpv0nINB4BrRrsgREDOdOdLDCCczi6EEax0uSzYZbxJpZZinzbxzHIbdqwUhFSJdaYFO3g6LxyqcugtQ98HP6Ov7zOROk7SMKmeqy6fTzExsNfLJi3k2i0V3UAeQFJxcp-OAIHu4kESrYT_7oPF2uT")',
+                  backgroundImage: 'url("/images/stock.svg")',
                 }}
               ></div>
               <div className="p-3">
@@ -128,8 +123,7 @@ export function Home() {
               <div
                 className="w-full aspect-square bg-slate-100 dark:bg-slate-800 bg-cover bg-center"
                 style={{
-                  backgroundImage:
-                    'url("https://lh3.googleusercontent.com/aida-public/AB6AXuB1gWzQVN-DO0SULiZwh8QhVCBvacbbxmMr4-NZMw3JX2TnX_glATvc95B3h2I_Z5dsBSNzbraLYThdbtnVpWswiOVydomVdnuJUI7NQWmXUe0Y-iyo7hNJFuM3PVVJJBsk8VImoNBmlEFlMTduZLyo2B6N5Lbwzuc-LJbetpeg2L5DZTPjJfmbpkSSzbMIIOO7iQOWimfaZqKBlfSaxq9wohyA5YIXEs9bQzbCyYwtHkpc6OJkshU-BBMFeZTzpoEFfkYbX4WYLpN-")',
+                  backgroundImage: 'url("/images/writing.svg")',
                 }}
               ></div>
               <div className="p-3">
@@ -146,8 +140,8 @@ export function Home() {
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-bold">服务市场</h3>
             <div className="flex items-center gap-4">
-              <span className="text-xs text-primary font-medium cursor-pointer">发布服务</span>
-              <span className="text-xs text-primary font-medium cursor-pointer">查看全部</span>
+              <Link to="/management/publish" className="text-xs text-primary font-medium cursor-pointer">发布服务</Link>
+              <Link to="/management" className="text-xs text-primary font-medium cursor-pointer">查看全部</Link>
             </div>
           </div>
 
@@ -155,7 +149,7 @@ export function Home() {
             {/* Service Card 1 */}
             <div className="flex bg-white dark:bg-slate-800/50 rounded-xl overflow-hidden border border-primary/5 shadow-sm p-3 gap-3">
               <div className="w-24 h-24 shrink-0 rounded-lg bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                <img alt="Service thumbnail" className="w-full h-full object-cover" src="https://placeholder.pics/svg/300" />
+                <img alt="Service thumbnail" className="w-full h-full object-cover" src="/images/placeholder.svg" />
               </div>
               <div className="flex-1 flex flex-col justify-between">
                 <div>
@@ -183,7 +177,7 @@ export function Home() {
             {/* Service Card 2 */}
             <div className="flex bg-white dark:bg-slate-800/50 rounded-xl overflow-hidden border border-primary/5 shadow-sm p-3 gap-3">
               <div className="w-24 h-24 shrink-0 rounded-lg bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                <img alt="Service thumbnail" className="w-full h-full object-cover" src="https://placeholder.pics/svg/300" />
+                <img alt="Service thumbnail" className="w-full h-full object-cover" src="/images/placeholder.svg" />
               </div>
               <div className="flex-1 flex flex-col justify-between">
                 <div>

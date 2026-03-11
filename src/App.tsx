@@ -9,6 +9,7 @@ import { OnlineInstall } from "./pages/OnlineInstall";
 import { OnsiteInstall } from "./pages/OnsiteInstall";
 import { ServiceDetails } from "./pages/ServiceDetails";
 import { Chat } from "./pages/Chat";
+import Profile from "./pages/Profile";
 import InviteCenter from "./pages/invite/InviteCenter";
 import InviteRecord from "./pages/invite/InviteRecord";
 import MyReferrer from "./pages/invite/MyReferrer";
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/services/openclaw/online" element={<OnlineInstall />} />
         <Route path="/services/openclaw/onsite" element={<OnsiteInstall />} />
         <Route path="/chat" element={<Chat />} />
+        <Route path="/profile" element={<Profile />} />
 
         {/* 邀请功能路由 */}
         <Route path="/invite" element={<InviteCenter />} />

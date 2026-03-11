@@ -34,7 +34,7 @@ export function ServiceDetails() {
             <img
               alt="OpenClaw Service"
               className="w-full h-full object-cover"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKzh6nJgGjFs0UsKRMazp16D70i80sBeCdAr-QM8XKl3-lgF9Ms7paXgtPB3zBp0r85PqXJlVe2aicx-ef93UvlnuHJaQgc2a8Ma4E2KOibTGbw43bgkf5sxd6yYu_Q2kwYtwDXKyBGtRepTXROsm2DA0cJIX_3pLUZULZ4sXPLZxA39PWMsRMfvU_64LpssX2k7rB56Gw38eKZysEh6-WoXfaMiRTdwUpEwvd95qDyr3A4JjT1uYVC3rO1Pmh7fO0uoj9IjI_pmzG"
+              src="/images/openclaw.svg"
             />
           </div>
           <div className="mt-6 w-full text-left">

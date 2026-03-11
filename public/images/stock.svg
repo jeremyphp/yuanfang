@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#e1f5fe"/>
+  <polyline points="80,200 120,160 160,180 200,140 240,170" fill="none" stroke="#0288d1" stroke-width="4"/>
+  <circle cx="80" cy="200" r="6" fill="#0277bd"/>
+  <circle cx="120" cy="160" r="6" fill="#0277bd"/>
+  <circle cx="160" cy="180" r="6" fill="#0277bd"/>
+  <circle cx="200" cy="140" r="6" fill="#0277bd"/>
+  <circle cx="240" cy="170" r="6" fill="#0277bd"/>
+  <text x="150" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#01579b">炒股服务</text>
+</svg>

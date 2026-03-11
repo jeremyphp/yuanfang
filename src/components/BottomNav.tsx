@@ -20,10 +20,10 @@ export function BottomNav() {
           <span className="text-[10px] font-medium leading-none">首页</span>
         </Link>
         <Link
-          to="/services"
+          to="/management"
           className={cn(
             "flex flex-1 flex-col items-center gap-1",
-            path.startsWith("/services") ? "text-primary" : "text-slate-500 dark:text-slate-400"
+            path.startsWith("/management") ? "text-primary" : "text-slate-500 dark:text-slate-400"
           )}
         >
           <Grid className="w-6 h-6" />
@@ -31,7 +31,7 @@ export function BottomNav() {
         </Link>
         
         {/* Central Enhanced Button */}
-        <Link to="/yuanfang" className="flex flex-1 flex-col items-center gap-1 relative -top-4">
+        <Link to="/chat" className="flex flex-1 flex-col items-center gap-1 relative -top-4">
           <div className="w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/40 border-4 border-white dark:border-slate-900">
             <Cpu className="w-8 h-8 text-white" />
           </div>
@@ -41,7 +41,7 @@ export function BottomNav() {
           to="/invite"
           className={cn(
             "flex flex-1 flex-col items-center gap-1",
-            path === "/invite" ? "text-primary" : "text-slate-500 dark:text-slate-400"
+            path.startsWith("/invite") ? "text-primary" : "text-slate-500 dark:text-slate-400"
           )}
         >
           <Gift className="w-6 h-6" />

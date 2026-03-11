@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#fce4ec"/>
+  <path d="M100,120 L200,120 L190,180 L110,180 Z" fill="#f48fb1" stroke="#ec407a" stroke-width="4"/>
+  <rect x="130" y="140" width="40" height="20" fill="#e91e63"/>
+  <path d="M120,100 L180,100" stroke="#d81b60" stroke-width="3" stroke-linecap="round"/>
+  <path d="M110,90 L190,90" stroke="#d81b60" stroke-width="2" stroke-linecap="round"/>
+  <text x="150" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#c2185b">写作服务</text>
+</svg>
