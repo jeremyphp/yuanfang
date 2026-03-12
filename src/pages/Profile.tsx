@@ -12,6 +12,13 @@ export default function Profile() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    // 检查是否有token
+    const token = localStorage.getItem('token');
+    if (!token) {
+      navigate('/login');
+      return;
+    }
+
     const fetchData = async () => {
       try {
         setLoading(true);
@@ -22,6 +29,12 @@ export default function Profile() {
         if (profileResponse.success && profileResponse.data) {
           setProfile(profileResponse.data);
         } else {
+          // 如果返回401未授权，清除token并跳转到登录
+          if (profileResponse.error?.includes('401') || profileResponse.error?.includes('认证')) {
+            localStorage.removeItem('token');
+            navigate('/login');
+            return;
+          }
           throw new Error(profileResponse.error || '获取用户资料失败');
         }
 
@@ -42,7 +55,7 @@ export default function Profile() {
     };
 
     fetchData();
-  }, []);
+  }, [navigate]);
 
   if (loading) {
     return (
