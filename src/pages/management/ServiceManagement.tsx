@@ -24,14 +24,8 @@ export default function ServiceManagementPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // 检查是否有token
-    const token = localStorage.getItem('token');
-    if (!token) {
-      navigate('/login');
-      return;
-    }
     fetchServices();
-  }, [navigate]);
+  }, []);
 
   const fetchServices = async () => {
     try {
@@ -41,11 +35,9 @@ export default function ServiceManagementPage() {
       if (result.success && result.data) {
         setServices(result.data);
       } else {
-        // 如果返回401未授权，清除token并跳转到登录
+        // 如果返回401未授权，清除token
         if (result.error?.includes('401') || result.error?.includes('认证')) {
           localStorage.removeItem('token');
-          navigate('/login');
-          return;
         }
         setError(result.error || '获取服务列表失败');
       }

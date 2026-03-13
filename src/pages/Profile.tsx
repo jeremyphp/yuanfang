@@ -12,13 +12,6 @@ export default function Profile() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    // 检查是否有token
-    const token = localStorage.getItem('token');
-    if (!token) {
-      navigate('/login');
-      return;
-    }
-
     const fetchData = async () => {
       try {
         setLoading(true);
@@ -179,9 +172,9 @@ export default function Profile() {
           <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
             <h3 className="font-bold text-slate-800 mb-3">设置</h3>
             <div className="space-y-3">
-              <button className="w-full text-left p-3 rounded-xl hover:bg-slate-50 transition-colors">
+              <Link to="/settings/account" className="w-full text-left p-3 rounded-xl hover:bg-slate-50 transition-colors block">
                 <div className="font-medium text-slate-800">账号设置</div>
-              </button>
+              </Link>
               <button className="w-full text-left p-3 rounded-xl hover:bg-slate-50 transition-colors">
                 <div className="font-medium text-slate-800">通知设置</div>
               </button>

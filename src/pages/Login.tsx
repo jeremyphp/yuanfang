@@ -1,15 +1,19 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff } from 'lucide-react';
-import { login, setAuthToken } from '../lib/api';
+import { useAuthContext } from '../contexts/AuthContext';
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { login: authLogin, loading: authLoading } = useAuthContext();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // 从location.state获取重定向路径
+  const from = location.state?.from || '/';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -19,26 +23,15 @@ export default function Login() {
       return;
     }
 
-    setLoading(true);
     setError(null);
 
-    try {
-      const result = await login({ email, password });
-
-      if (result.success && result.data?.token) {
-        // 存储token
-        setAuthToken(result.data.token);
-
-        // 跳转到首页
-        navigate('/');
-      } else {
-        setError(result.error || '登录失败');
-      }
-    } catch (err: any) {
-      console.error('登录错误:', err);
-      setError(err.message || '网络错误，请稍后重试');
-    } finally {
-      setLoading(false);
+    const success = await authLogin({ email, password });
+    if (success) {
+      // 登录成功，跳转到之前的页面或首页
+      navigate(from, { replace: true });
+    } else {
+      // 错误信息由useAuthContext设置，但我们可以设置一个通用错误
+      setError('登录失败，请检查邮箱和密码');
     }
   };
 
@@ -88,7 +81,7 @@ export default function Login() {
                 className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-[#0db9f2] focus:border-transparent outline-none"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                disabled={loading}
+                disabled={authLoading}
                 required
               />
             </div>
@@ -116,7 +109,7 @@ export default function Login() {
                 className="w-full pl-12 pr-12 py-3 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-[#0db9f2] focus:border-transparent outline-none"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                disabled={loading}
+                disabled={authLoading}
                 required
               />
               <button
@@ -137,9 +130,9 @@ export default function Login() {
           <button
             type="submit"
             className="w-full py-4 bg-gradient-to-r from-[#0db9f2] to-[#ec5b13] text-white font-bold rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50"
-            disabled={loading}
+            disabled={authLoading}
           >
-            {loading ? (
+            {authLoading ? (
               <span className="flex items-center justify-center gap-2">
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 登录中...
@@ -171,7 +164,7 @@ export default function Login() {
             <button
               type="button"
               className="py-3 rounded-xl border border-slate-200 bg-white flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
-              disabled={loading}
+              disabled={authLoading}
             >
               <div className="w-5 h-5 bg-blue-500 rounded-full"></div>
               <span className="text-sm font-medium text-slate-700">微信</span>
@@ -179,7 +172,7 @@ export default function Login() {
             <button
               type="button"
               className="py-3 rounded-xl border border-slate-200 bg-white flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
-              disabled={loading}
+              disabled={authLoading}
             >
               <div className="w-5 h-5 bg-black rounded-full"></div>
               <span className="text-sm font-medium text-slate-700">Apple</span>

@@ -1,4 +1,6 @@
-const API_BASE_URL = 'http://localhost:5000/api';
+// API基础URL，从环境变量读取，开发环境默认为localhost:5000
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const REQUEST_TIMEOUT = 30000; // 30秒
 
 export interface ServiceData {
   title: string;
@@ -59,10 +61,34 @@ async function apiRequest<T>(
       headers['Authorization'] = `Bearer ${token}`;
     }
 
-    const response = await fetch(url, {
+    // 创建AbortController用于超时
+    const abortController = new AbortController();
+    const timeoutId = setTimeout(() => abortController.abort(), REQUEST_TIMEOUT);
+
+    const fetchOptions = {
       ...options,
       headers,
-    });
+      signal: abortController.signal,
+    };
+
+    let response;
+    try {
+      response = await fetch(url, fetchOptions);
+    } catch (error) {
+      // 清除超时定时器
+      clearTimeout(timeoutId);
+
+      if (error instanceof Error && error.name === 'AbortError') {
+        return {
+          success: false,
+          error: `请求超时 (${REQUEST_TIMEOUT / 1000}秒)`,
+        };
+      }
+      throw error; // 重新抛出其他错误
+    }
+
+    // 清除超时定时器
+    clearTimeout(timeoutId);
 
     if (!response.ok) {
       // 尝试解析错误响应
@@ -206,6 +232,15 @@ export interface ChangePasswordData {
   newPassword: string;
 }
 
+export interface ForgotPasswordData {
+  email: string;
+}
+
+export interface ResetPasswordData {
+  token: string;
+  newPassword: string;
+}
+
 export interface BalanceData {
   balance: number;
   points: number;
@@ -276,6 +311,26 @@ export async function changePassword(passwordData: ChangePasswordData): Promise<
 }
 
 /**
+ * 忘记密码 - 发送重置密码邮件
+ */
+export async function forgotPassword(emailData: ForgotPasswordData): Promise<ApiResponse> {
+  return apiRequest('/auth/forgot-password', {
+    method: 'POST',
+    body: JSON.stringify(emailData),
+  });
+}
+
+/**
+ * 重置密码 - 使用token设置新密码
+ */
+export async function resetPassword(resetData: ResetPasswordData): Promise<ApiResponse> {
+  return apiRequest('/auth/reset-password', {
+    method: 'POST',
+    body: JSON.stringify(resetData),
+  });
+}
+
+/**
  * 获取用户余额和交易记录
  */
 export async function getUserBalance(): Promise<ApiResponse<BalanceData>> {
@@ -328,4 +383,18 @@ export async function getUserInvites(params?: {
   const queryString = queryParams.toString();
   const url = `/users/invites${queryString ? `?${queryString}` : ''}`;
   return apiRequest(url);
+}
+
+/**
+ * 用户登出
+ */
+export async function logout(): Promise<ApiResponse> {
+  // 注意：这个API调用可能会失败，因为后端可能没有实现logout端点
+  // 但我们仍然调用它以保持一致性
+  const result = await apiRequest('/auth/logout', {
+    method: 'POST',
+  }).catch(() => ({ success: true })); // 如果登出API失败，我们仍然认为成功（本地清理）
+
+  // 无论如何都返回成功，因为本地清理已完成
+  return { success: true };
 }

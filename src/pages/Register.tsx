@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Mail, Lock, User, Phone, Eye, EyeOff, Gift } from 'lucide-react';
-import { register } from '../lib/api';
+import { useAuthContext } from '../contexts/AuthContext';
 
 export default function Register() {
   const navigate = useNavigate();
+  const { register: authRegister, loading: authLoading, error: authError } = useAuthContext();
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -13,9 +14,8 @@ export default function Register() {
     referralCode: '',
   });
   const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [localError, setLocalError] = useState<string | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -31,41 +31,34 @@ export default function Register() {
     const { email, password, username, phone, referralCode } = formData;
 
     if (!email.trim() || !password.trim()) {
-      setError('邮箱和密码为必填项');
+      setLocalError('邮箱和密码为必填项');
       return;
     }
 
     if (password.length < 6) {
-      setError('密码长度至少为6位');
+      setLocalError('密码长度至少为6位');
       return;
     }
 
-    setLoading(true);
-    setError(null);
+    setLocalError(null);
 
-    try {
-      const result = await register({
-        email,
-        password,
-        username: username || undefined,
-        phone: phone || undefined,
-        referralCode: referralCode || undefined,
-      });
+    const success = await authRegister({
+      email,
+      password,
+      username: username || undefined,
+      phone: phone || undefined,
+      referralCode: referralCode || undefined,
+    });
 
-      if (result.success) {
-        setSuccess(true);
-        // 3秒后跳转到登录页面
-        setTimeout(() => {
-          navigate('/login');
-        }, 3000);
-      } else {
-        setError(result.error || '注册失败，请稍后重试');
-      }
-    } catch (err: any) {
-      console.error('注册错误:', err);
-      setError(err.message || '网络错误，请稍后重试');
-    } finally {
-      setLoading(false);
+    if (success) {
+      setSuccess(true);
+      // 3秒后跳转到首页（注册成功后已自动登录）
+      setTimeout(() => {
+        navigate('/');
+      }, 3000);
+    } else {
+      // 错误信息由useAuthContext设置，但我们可以设置一个通用错误
+      setLocalError('注册失败，请检查输入信息');
     }
   };
 
@@ -87,13 +80,13 @@ export default function Register() {
             注册成功！
           </h2>
           <p className="text-slate-600 text-center mb-8">
-            您的账户已创建成功，正在跳转到登录页面...
+            您的账户已创建成功并自动登录，正在跳转到首页...
           </p>
           <button
-            onClick={() => navigate('/login')}
+            onClick={() => navigate('/')}
             className="px-8 py-3 bg-gradient-to-r from-[#0db9f2] to-[#ec5b13] text-white font-medium rounded-xl"
           >
-            立即登录
+            前往首页
           </button>
         </main>
       </div>
@@ -127,9 +120,9 @@ export default function Register() {
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Error Message */}
-          {error && (
+          {(localError || authError) && (
             <div className="p-3 bg-red-50 border border-red-200 rounded-xl">
-              <p className="text-sm text-red-700 text-center">{error}</p>
+              <p className="text-sm text-red-700 text-center">{localError || authError}</p>
             </div>
           )}
 
@@ -147,7 +140,7 @@ export default function Register() {
                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-[#0db9f2] focus:border-transparent outline-none"
                 value={formData.email}
                 onChange={handleChange}
-                disabled={loading}
+                disabled={authLoading}
                 required
               />
             </div>
@@ -167,7 +160,7 @@ export default function Register() {
                 className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-[#0db9f2] focus:border-transparent outline-none"
                 value={formData.password}
                 onChange={handleChange}
-                disabled={loading}
+                disabled={authLoading}
                 required
                 minLength={6}
               />
@@ -199,7 +192,7 @@ export default function Register() {
                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-[#0db9f2] focus:border-transparent outline-none"
                 value={formData.username}
                 onChange={handleChange}
-                disabled={loading}
+                disabled={authLoading}
               />
             </div>
           </div>
@@ -218,7 +211,7 @@ export default function Register() {
                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-[#0db9f2] focus:border-transparent outline-none"
                 value={formData.phone}
                 onChange={handleChange}
-                disabled={loading}
+                disabled={authLoading}
               />
             </div>
           </div>
@@ -237,7 +230,7 @@ export default function Register() {
                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-white focus:ring-2 focus:ring-[#0db9f2] focus:border-transparent outline-none"
                 value={formData.referralCode}
                 onChange={handleChange}
-                disabled={loading}
+                disabled={authLoading}
               />
             </div>
           </div>
@@ -249,7 +242,7 @@ export default function Register() {
               id="terms"
               className="mt-1"
               required
-              disabled={loading}
+              disabled={authLoading}
             />
             <label htmlFor="terms" className="text-xs text-slate-600">
               我已阅读并同意《用户协议》和《隐私政策》
@@ -260,9 +253,9 @@ export default function Register() {
           <button
             type="submit"
             className="w-full py-4 bg-gradient-to-r from-[#0db9f2] to-[#ec5b13] text-white font-bold rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 mt-2"
-            disabled={loading}
+            disabled={authLoading}
           >
-            {loading ? (
+            {authLoading ? (
               <span className="flex items-center justify-center gap-2">
                 <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 注册中...
