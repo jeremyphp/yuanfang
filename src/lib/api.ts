@@ -386,6 +386,50 @@ export async function getUserInvites(params?: {
 }
 
 /**
+ * 获取单个服务详情
+ */
+export async function getServiceById(serviceId: string): Promise<ApiResponse> {
+  return apiRequest(`/services/${serviceId}`);
+}
+
+/**
+ * 更新服务信息
+ */
+export async function updateService(serviceId: string, serviceData: Partial<ServiceData>): Promise<ApiResponse> {
+  return apiRequest(`/services/${serviceId}`, {
+    method: 'PUT',
+    body: JSON.stringify(serviceData),
+  });
+}
+
+/**
+ * 删除服务
+ */
+export async function deleteService(serviceId: string): Promise<ApiResponse> {
+  return apiRequest(`/services/${serviceId}`, {
+    method: 'DELETE',
+  });
+}
+
+/**
+ * 归档服务（将服务状态改为archived）
+ */
+export async function archiveService(serviceId: string): Promise<ApiResponse> {
+  return apiRequest(`/services/${serviceId}/archive`, {
+    method: 'POST',
+  });
+}
+
+/**
+ * 取消归档服务（将服务状态改为draft）
+ */
+export async function unarchiveService(serviceId: string): Promise<ApiResponse> {
+  return apiRequest(`/services/${serviceId}/unarchive`, {
+    method: 'POST',
+  });
+}
+
+/**
  * 用户登出
  */
 export async function logout(): Promise<ApiResponse> {

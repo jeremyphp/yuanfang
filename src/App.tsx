@@ -27,11 +27,11 @@ import ChangePassword from "./pages/settings/ChangePassword";
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <AuthProvider>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/services/openclaw" element={<ServiceDetails />} />
+          <Route path="/services/:id" element={<ServiceDetails />} />
           <Route path="/services/openclaw/online" element={<OnlineInstall />} />
           <Route path="/services/openclaw/onsite" element={<OnsiteInstall />} />
           <Route path="/chat" element={<Chat />} />
@@ -113,7 +113,7 @@ export default function App() {
             </ProtectedRoute>
           } />
         </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }

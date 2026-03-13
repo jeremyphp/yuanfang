@@ -1,11 +1,101 @@
-import { ArrowLeft, ArrowRight, Layers, ChevronDown, Puzzle, Settings, Share, Headset, ShieldCheck } from "lucide-react";
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Layers, ChevronDown, Puzzle, Settings, Share, Headset, ShieldCheck, Loader2, AlertCircle } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { cn } from "../lib/utils";
+import { getServiceById, ApiResponse } from "../lib/api";
+
+interface Service {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  cover_image: string | null;
+  category: string;
+  delivery_method: string;
+  coverage: number;
+  status: 'draft' | 'published' | 'archived';
+  created_at: string;
+}
 
 export function ServiceDetails() {
   const navigate = useNavigate();
+  const { id } = useParams<{ id: string }>();
   const [selectedService, setSelectedService] = useState<"tutorial" | "online" | "onsite">("online");
+  const [service, setService] = useState<Service | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchService = async () => {
+      if (!id) {
+        // 如果没有ID，显示默认的openclaw服务（向后兼容）
+        setLoading(false);
+        return;
+      }
+
+      setLoading(true);
+      setError(null);
+      try {
+        const result = await getServiceById(id);
+        if (result.success && result.data) {
+          setService(result.data);
+        } else {
+          setError(result.error || '获取服务详情失败');
+        }
+      } catch (err: any) {
+        console.error('获取服务详情失败:', err);
+        setError(err.message || '网络错误');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchService();
+  }, [id]);
+
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-[#f5f8f8]">
+        <Loader2 className="w-8 h-8 text-[#0db9f2] animate-spin" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-[#f5f8f8] p-4">
+        <AlertCircle className="w-12 h-12 text-red-500 mb-4" />
+        <h3 className="text-lg font-bold text-slate-800 mb-2">加载失败</h3>
+        <p className="text-slate-600 text-center mb-4">{error}</p>
+        <button
+          onClick={() => navigate(-1)}
+          className="px-6 py-2 bg-[#0db9f2] text-white font-medium rounded-lg"
+        >
+          返回
+        </button>
+      </div>
+    );
+  }
+
+  // 使用实际服务数据或默认的openclaw数据
+  const displayService = service || {
+    id: 'openclaw',
+    title: 'OpenClaw服务',
+    description: '专业自动化安装服务，为您的高性能企业工作流提供节点配置与环境优化。',
+    price: 199,
+    cover_image: '/images/openclaw.svg',
+    category: 'online',
+    delivery_method: 'online',
+    coverage: 100,
+    status: 'published' as const,
+    created_at: new Date().toISOString(),
+  };
+
+  // 计算不同服务形式的价格
+  const tutorialPrice = displayService.price * 0.25;
+  const onlinePrice = displayService.price;
+  const onsitePrice = displayService.price * 3;
 
   return (
     <div className="bg-[#f5f8f8] dark:bg-background-dark text-slate-800 dark:text-slate-100 min-h-screen pb-32">
@@ -32,18 +122,18 @@ export function ServiceDetails() {
         <section className="flex flex-col items-center bg-white dark:bg-slate-900 px-6 pt-6 pb-8">
           <div className="w-full max-w-sm aspect-square rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800">
             <img
-              alt="OpenClaw Service"
+              alt={displayService.title}
               className="w-full h-full object-cover"
-              src="/images/openclaw.svg"
+              src={displayService.cover_image || '/images/openclaw.svg'}
             />
           </div>
           <div className="mt-6 w-full text-left">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">OpenClaw服务</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{displayService.title}</h1>
             <p className="text-slate-500 dark:text-slate-400 text-sm mt-2 leading-relaxed">
-              专业自动化安装服务，为您的高性能企业工作流提供节点配置与环境优化。
+              {displayService.description}
             </p>
             <div className="mt-4">
-              <span className="text-primary font-bold text-2xl">¥199</span>
+              <span className="text-primary font-bold text-2xl">¥{displayService.price}</span>
               <span className="text-primary text-sm font-medium ml-1">起</span>
             </div>
             
@@ -66,7 +156,7 @@ export function ServiceDetails() {
                     服务教程
                   </span>
                   <span className={cn("text-[10px]", selectedService === "tutorial" ? "text-primary/70" : "text-slate-400")}>
-                    ¥49起
+                    ¥{tutorialPrice.toFixed(0)}起
                   </span>
                 </div>
                 
@@ -84,7 +174,7 @@ export function ServiceDetails() {
                     线上安装
                   </span>
                   <span className={cn("text-[10px]", selectedService === "online" ? "text-primary/70" : "text-slate-400")}>
-                    ¥199起
+                    ¥{onlinePrice.toFixed(0)}起
                   </span>
                 </div>
                 
@@ -102,7 +192,7 @@ export function ServiceDetails() {
                     上门安装
                   </span>
                   <span className={cn("text-[10px]", selectedService === "onsite" ? "text-primary/70" : "text-slate-400")}>
-                    ¥599起
+                    ¥{onsitePrice.toFixed(0)}起
                   </span>
                 </div>
               </div>
@@ -172,11 +262,11 @@ export function ServiceDetails() {
           <div className="flex flex-col">
             <span className="text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest font-bold">总价</span>
             <span className="text-2xl font-bold text-primary">
-              {selectedService === "tutorial" ? "¥49.00" : selectedService === "online" ? "¥199.00" : "¥599.00"}
+              {selectedService === "tutorial" ? `¥${tutorialPrice.toFixed(2)}` : selectedService === "online" ? `¥${onlinePrice.toFixed(2)}` : `¥${onsitePrice.toFixed(2)}`}
             </span>
           </div>
           <Link
-            to={selectedService === "onsite" ? "/services/openclaw/onsite" : "/services/openclaw/online"}
+            to={selectedService === "onsite" ? `/services/${displayService.id}/onsite` : `/services/${displayService.id}/online`}
             className="flex-1 bg-primary hover:bg-primary/90 text-white font-bold py-3 px-8 rounded-full shadow-lg shadow-primary/20 transition-all active:scale-95 flex items-center justify-center gap-2"
           >
             <span>立即购买</span>
